@@ -17,6 +17,8 @@ describe('ScheduleList', () => {
     const heatOnePanel = document.getElementById('session-detail-heat-1');
     expect(heatOneButton).toHaveAttribute('aria-expanded', 'false');
     expect(heatOneButton).toHaveAttribute('aria-controls', 'session-detail-heat-1');
+    expect(heatOneButton.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(heatOneButton.querySelector('svg')).toHaveAttribute('data-expanded', 'false');
     expect(heatTwoButton).toHaveAttribute('aria-controls', 'session-detail-heat-2');
     expect(heatOnePanel).toHaveAttribute('aria-hidden', 'true');
     expect(heatOnePanel).toHaveAttribute('inert');
@@ -24,6 +26,7 @@ describe('ScheduleList', () => {
 
     fireEvent.click(heatOneButton);
     expect(heatOneButton).toHaveAttribute('aria-expanded', 'true');
+    expect(heatOneButton.querySelector('svg')).toHaveAttribute('data-expanded', 'true');
     expect(heatOnePanel).toHaveAttribute('aria-hidden', 'false');
     expect(heatOnePanel).not.toHaveAttribute('inert');
     expect(heatOnePanel).toHaveAttribute('data-expanded', 'true');
@@ -33,6 +36,7 @@ describe('ScheduleList', () => {
 
     fireEvent.click(heatOneButton);
     expect(heatOneButton).toHaveAttribute('aria-expanded', 'false');
+    expect(heatOneButton.querySelector('svg')).toHaveAttribute('data-expanded', 'false');
     expect(heatOnePanel).toHaveAttribute('aria-hidden', 'true');
     expect(heatOnePanel).toHaveAttribute('inert');
     expect(heatOnePanel).toHaveAttribute('data-expanded', 'false');

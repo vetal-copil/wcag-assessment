@@ -15,6 +15,9 @@ const detailsButtonClass = css({
   borderWidth: 'xs',
   color: 'text.on_brand',
   cursor: 'pointer',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '2',
   h: '11',
   ml: 'auto',
   px: '4',
@@ -115,6 +118,26 @@ export function ScheduleList({ sessions }: ScheduleListProps) {
               onClick={() => handleToggle(session.id)}
             >
               {copy.details}
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                data-expanded={isExpanded}
+                viewBox="0 0 16 16"
+                className={css({
+                  fill: 'none',
+                  h: '4',
+                  stroke: 'currentColor',
+                  strokeLinecap: 'round',
+                  strokeLinejoin: 'round',
+                  strokeWidth: '2',
+                  transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 200ms ease',
+                  w: '4',
+                  _motionReduce: { transition: 'none' },
+                })}
+              >
+                <path d="m3 6 5 5 5-5" />
+              </svg>
             </button>
             <div
               id={`session-detail-${session.id}`}
