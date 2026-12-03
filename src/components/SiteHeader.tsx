@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { css } from 'styled-system/css';
 import { Flex, Stack } from 'styled-system/jsx';
 
@@ -53,6 +53,28 @@ export interface SiteHeaderProps {
 export function SiteHeader({ onManageAlerts }: SiteHeaderProps) {
   const [isStarFilled, setIsStarFilled] = useState(false);
   const [hasCopiedLink, setHasCopiedLink] = useState(false);
+  const copyMessageTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (copyMessageTimeoutRef.current !== null) {
+        clearTimeout(copyMessageTimeoutRef.current);
+      }
+    },
+    [],
+  );
+
+  const handleCopyLink = () => {
+    if (copyMessageTimeoutRef.current !== null) {
+      clearTimeout(copyMessageTimeoutRef.current);
+    }
+
+    setHasCopiedLink(true);
+    copyMessageTimeoutRef.current = setTimeout(() => {
+      setHasCopiedLink(false);
+      copyMessageTimeoutRef.current = null;
+    }, 3000);
+  };
 
   return (
     <header>
@@ -100,7 +122,7 @@ export function SiteHeader({ onManageAlerts }: SiteHeaderProps) {
               type="button"
               aria-label={copy.copyLink}
               className={iconButtonClass}
-              onClick={() => setHasCopiedLink(true)}
+              onClick={handleCopyLink}
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className={css({ h: '5', w: '5' })}>
                 <circle

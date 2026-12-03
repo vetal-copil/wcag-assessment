@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -35,5 +35,26 @@ describe('SiteHeader', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Manage alerts' }));
     expect(onManageAlerts).toHaveBeenCalledTimes(1);
+  });
+
+  it('hides the copy confirmation after three seconds and restarts the timeout on another copy', () => {
+    vi.useFakeTimers();
+    try {
+      render(<SiteHeader onManageAlerts={vi.fn()} />);
+
+      const copyButton = screen.getByRole('button', { name: 'Copy link' });
+      fireEvent.click(copyButton);
+      expect(screen.getByRole('status')).toHaveTextContent('Link copied');
+
+      act(() => vi.advanceTimersByTime(2000));
+      fireEvent.click(copyButton);
+      act(() => vi.advanceTimersByTime(2999));
+      expect(screen.getByRole('status')).toHaveTextContent('Link copied');
+
+      act(() => vi.advanceTimersByTime(1));
+      expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
