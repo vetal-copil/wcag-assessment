@@ -23,9 +23,9 @@ const chipClass = css({
   textStyle: 't_small',
   userSelect: 'none',
   '&[data-selected=true]': {
-    bg: 'surface.brand',
+    bg: 'surface.base_alt',
     borderColor: 'border.brand',
-    color: 'text.on_brand',
+    color: 'text.primary',
   },
   _focusWithin: {
     outlineColor: 'focus.default',
@@ -35,7 +35,7 @@ const chipClass = css({
   },
   _hover: { bg: 'surface.subtle' },
   '&[data-selected=true]:hover': {
-    bg: 'action.brand_hover',
+    bg: 'surface.subtle',
   },
 });
 

@@ -35,7 +35,7 @@ describe('SessionFilters', () => {
     }
   });
 
-  it('keeps the selected filter text visible against its brand background', () => {
+  it('distinguishes the selected filter without a brand-colored background', () => {
     const { rerender } = render(<SessionFilters activeFilter="all" onFilterChange={vi.fn()} />);
 
     const filterNames = ['Live only', 'All sessions', 'Finished'];
@@ -49,6 +49,11 @@ describe('SessionFilters', () => {
         expect(label).toHaveAttribute('data-selected', String(isSelected));
         if (isSelected) {
           expect(label).toHaveTextContent(`${name} ✓`);
+          expect(label).toHaveClass(
+            '[&[data-selected=true]]:bg_surface.base_alt',
+            'c_text.primary',
+          );
+          expect(label).not.toHaveClass('[&[data-selected=true]]:bg_surface.brand');
         } else {
           expect(label).not.toHaveTextContent('✓');
         }
