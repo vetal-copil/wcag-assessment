@@ -1,6 +1,6 @@
+import { useState } from 'react';
 import { css, cx } from 'styled-system/css';
 import { Box } from 'styled-system/jsx';
-import { useState } from 'react';
 
 import { type AthleteResult, copy, results } from '../data/fixtures';
 
@@ -93,7 +93,10 @@ const sortResults = (
 
 export function ResultsTable() {
   const [column, setColumn] = useState<SortColumn>('rank');
-  const [directions, setDirections] = useState<ColumnDirections>({ rank: 'asc', bib: 'asc' });
+  const [directions, setDirections] = useState<ColumnDirections>({
+    rank: 'asc',
+    bib: 'asc',
+  });
 
   const handleSort = (nextColumn: SortColumn) => {
     setDirections((current) => ({
@@ -122,8 +125,11 @@ export function ResultsTable() {
                 className={headerCellClass}
                 scope="col"
                 aria-sort={
-                  column === 'rank' ? (directions.rank === 'asc' ? 'ascending' : 'descending') :
-                    undefined
+                  column === 'rank'
+                    ? directions.rank === 'asc'
+                      ? 'ascending'
+                      : 'descending'
+                    : undefined
                 }
               >
                 <button
@@ -139,8 +145,11 @@ export function ResultsTable() {
                 className={headerCellClass}
                 scope="col"
                 aria-sort={
-                  column === 'bib' ? (directions.bib === 'asc' ? 'ascending' : 'descending') :
-                    undefined
+                  column === 'bib'
+                    ? directions.bib === 'asc'
+                      ? 'ascending'
+                      : 'descending'
+                    : undefined
                 }
               >
                 <button
@@ -152,9 +161,15 @@ export function ResultsTable() {
                   {copy.bib}
                 </button>
               </th>
-              <th className={headerCellClass} scope="col">{copy.athlete}</th>
-              <th className={headerCellClass} scope="col">{copy.noc}</th>
-              <th className={headerCellClass} scope="col">{copy.status}</th>
+              <th className={headerCellClass} scope="col">
+                {copy.athlete}
+              </th>
+              <th className={headerCellClass} scope="col">
+                {copy.noc}
+              </th>
+              <th className={headerCellClass} scope="col">
+                {copy.status}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -162,7 +177,9 @@ export function ResultsTable() {
               <tr key={row.bib}>
                 <td className={bodyCellClass}>{row.rank}</td>
                 <td className={bodyCellClass}>{row.bib}</td>
-                <th scope="row" className={bodyCellClass}>{row.athlete}</th>
+                <th scope="row" className={bodyCellClass}>
+                  {row.athlete}
+                </th>
                 <td className={bodyCellClass}>{row.noc}</td>
                 <td className={cx(bodyCellClass, standingClass[row.standing])}>{row.standing}</td>
               </tr>

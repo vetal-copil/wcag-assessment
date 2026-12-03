@@ -1,5 +1,5 @@
-import { css } from 'styled-system/css';
 import { useState } from 'react';
+import { css } from 'styled-system/css';
 
 import { copy, type Session } from '../data/fixtures';
 
@@ -15,7 +15,7 @@ const detailsButtonClass = css({
   borderWidth: 'xs',
   color: 'text.primary',
   cursor: 'pointer',
-  h: '10',
+  h: '11',
   px: '4',
   textStyle: 't_small_b',
   _hover: { bg: 'surface.subtle' },

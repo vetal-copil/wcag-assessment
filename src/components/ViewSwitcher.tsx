@@ -1,5 +1,5 @@
+import { type KeyboardEvent, useRef } from 'react';
 import { css } from 'styled-system/css';
-import { useRef, type KeyboardEvent } from 'react';
 
 import { copy, type ViewId, type ViewOption, views } from '../data/fixtures';
 
@@ -68,12 +68,14 @@ export function ViewSwitcher({ activeView, onViewChange }: ViewSwitcherProps) {
     <div
       role="tablist"
       aria-label={copy.views}
+      aria-orientation="horizontal"
       className={css({
         borderBottomColor: 'border.secondary',
         borderBottomStyle: 'solid',
         borderBottomWidth: 'xs',
         display: 'flex',
-        flexDirection: { base: 'column', md: 'row' },
+        flexDirection: 'row',
+        flexWrap: 'wrap',
         gap: '2',
       })}
     >

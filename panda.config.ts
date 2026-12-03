@@ -9,7 +9,9 @@ import { defineConfig, defineSemanticTokens, defineTextStyles } from '@pandacss/
 
 const inter = 'Inter, ui-sans-serif, system-ui, sans-serif';
 
-const sv = (light: string, dark: string) => ({ value: { _light: light, _dark: dark } });
+const sv = (light: string, dark: string) => ({
+  value: { _light: light, _dark: dark },
+});
 
 const colors = defineSemanticTokens.colors({
   surface: {
@@ -34,7 +36,7 @@ const colors = defineSemanticTokens.colors({
     default: sv('#0078d0', '#72baef'),
   },
   action: {
-    brand_hover: sv('#6e49ff', '#a18afc'),
+    brand_hover: sv('#6e49ff', '#5329ff'),
   },
   graphics: {
     brand: sv('#5329ff', '#6e49ff'),
@@ -44,8 +46,8 @@ const colors = defineSemanticTokens.colors({
     primary: sv('#161923', '#ffffff'),
     secondary: sv('#5f6573', '#b3b5bd'),
     on_brand: sv('#ffffff', '#ffffff'),
-    link_hover: sv('#5329ff', '#6e49ff'),
-    selected: sv('#5329ff', '#6e49ff'),
+    link_hover: sv('#5329ff', '#a18afc'),
+    selected: sv('#5329ff', '#a18afc'),
   },
 });
 

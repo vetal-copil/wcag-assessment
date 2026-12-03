@@ -1,6 +1,6 @@
+import { useState } from 'react';
 import { css } from 'styled-system/css';
 import { Flex, Stack } from 'styled-system/jsx';
-import { useState } from 'react';
 
 import alpineSkiing from '../assets/alpine-skiing.svg';
 import { copy } from '../data/fixtures';
@@ -65,7 +65,7 @@ export function SiteHeader({ onManageAlerts }: SiteHeaderProps) {
         <Stack gap="3">
           <img
             src={alpineSkiing}
-            alt=""
+            alt="Alpine skiing course with 58 gates and a vertical drop of 180 m"
             className={css({
               borderRadius: 'lg',
               h: 'auto',

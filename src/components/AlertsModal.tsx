@@ -1,6 +1,6 @@
+import { type KeyboardEvent, useEffect, useRef } from 'react';
 import { css } from 'styled-system/css';
 import { Stack } from 'styled-system/jsx';
-import { type KeyboardEvent, useEffect, useRef } from 'react';
 
 import { copy } from '../data/fixtures';
 
@@ -47,6 +47,7 @@ const labelClass = css({
   cursor: 'pointer',
   display: 'flex',
   gap: '3',
+  minH: '11',
   textStyle: 't_medium',
 });
 

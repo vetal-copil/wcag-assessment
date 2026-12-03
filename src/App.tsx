@@ -1,6 +1,6 @@
+import { useCallback, useState } from 'react';
 import { css } from 'styled-system/css';
 import { Stack } from 'styled-system/jsx';
-import { useCallback, useState } from 'react';
 
 import { AlertsModal } from './components/AlertsModal';
 import { ResultsTable } from './components/ResultsTable';
@@ -36,41 +36,51 @@ export function App() {
         <SiteHeader onManageAlerts={() => setIsAlertsOpen(true)} />
         {isAlertsOpen && <AlertsModal onClose={handleCloseAlerts} />}
         <ViewSwitcher activeView={activeView} onViewChange={setActiveView} />
-        {activeView === 'schedule' && (
-          <section
-            id="view-panel-schedule"
-            role="tabpanel"
-            aria-labelledby="view-tab-schedule"
-            tabIndex={0}
-            className={css({ display: 'flex', flexDirection: 'column', gap: '4' })}
-          >
-            <SessionFilters activeFilter={activeFilter} onFilterChange={setActiveFilter} />
-            <p role="status" aria-atomic="true" className={css({ srOnly: true })}>
-              {copy.showingSessions(visibleSessions.length)}
-            </p>
-            <ScheduleList sessions={visibleSessions} />
-          </section>
-        )}
-        {activeView === 'results' && (
-          <section
-            id="view-panel-results"
-            role="tabpanel"
-            aria-labelledby="view-tab-results"
-            tabIndex={0}
-          >
-            <ResultsTable />
-          </section>
-        )}
-        {activeView === 'medals' && (
-          <section
-            id="view-panel-medals"
-            role="tabpanel"
-            aria-labelledby="view-tab-medals"
-            tabIndex={0}
-          >
+        <section
+          id="view-panel-schedule"
+          role="tabpanel"
+          aria-labelledby="view-tab-schedule"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: tab panels must be keyboard reachable
+          tabIndex={0}
+          hidden={activeView !== 'schedule'}
+          className={css({
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4',
+          })}
+        >
+          {activeView === 'schedule' && (
+            <>
+              <SessionFilters activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+              <p role="status" aria-atomic="true" className={css({ srOnly: true })}>
+                {copy.showingSessions(visibleSessions.length)}
+              </p>
+              <ScheduleList sessions={visibleSessions} />
+            </>
+          )}
+        </section>
+        <section
+          id="view-panel-results"
+          role="tabpanel"
+          aria-labelledby="view-tab-results"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: tab panels must be keyboard reachable
+          tabIndex={0}
+          hidden={activeView !== 'results'}
+        >
+          {activeView === 'results' && <ResultsTable />}
+        </section>
+        <section
+          id="view-panel-medals"
+          role="tabpanel"
+          aria-labelledby="view-tab-medals"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: tab panels must be keyboard reachable
+          tabIndex={0}
+          hidden={activeView !== 'medals'}
+        >
+          {activeView === 'medals' && (
             <p className={css({ color: 'text.primary', textStyle: 't_medium' })}>{copy.medals}</p>
-          </section>
-        )}
+          )}
+        </section>
       </Stack>
     </main>
   );
