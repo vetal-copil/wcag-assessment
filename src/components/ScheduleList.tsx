@@ -8,17 +8,18 @@ export interface ScheduleListProps {
 }
 
 const detailsButtonClass = css({
-  bg: 'surface.base',
-  borderColor: 'border.primary',
+  bg: 'surface.brand',
+  borderColor: 'border.brand',
   borderRadius: 'md',
   borderStyle: 'solid',
   borderWidth: 'xs',
-  color: 'text.primary',
+  color: 'text.on_brand',
   cursor: 'pointer',
   h: '11',
+  ml: 'auto',
   px: '4',
   textStyle: 't_small_b',
-  _hover: { bg: 'surface.subtle' },
+  _hover: { bg: 'action.brand_hover' },
   _focusVisible: {
     outlineColor: 'focus.default',
     outlineOffset: '0.125rem',
@@ -28,17 +29,24 @@ const detailsButtonClass = css({
 });
 
 const detailsPanelClass = css({
+  bg: 'surface.base_alt',
+  borderTopColor: 'border.secondary',
+  borderTopStyle: 'solid',
+  borderTopWidth: '0',
   display: 'grid',
   flexBasis: '100%',
   gridTemplateRows: '0fr',
   opacity: '0',
-  transition: 'grid-template-rows 250ms ease, opacity 250ms ease',
+  transition:
+    'grid-template-rows 250ms ease, opacity 250ms ease, padding-top 250ms ease, border-top-width 250ms ease',
   _motionReduce: {
     transition: 'none',
   },
   '&[data-expanded=true]': {
+    borderTopWidth: 'xs',
     gridTemplateRows: '1fr',
     opacity: '1',
+    pt: '3',
   },
 });
 
@@ -119,7 +127,6 @@ export function ScheduleList({ sessions }: ScheduleListProps) {
                 <p
                   className={css({
                     color: 'text.primary',
-                    pt: '3',
                     textStyle: 't_small',
                     w: 'full',
                   })}

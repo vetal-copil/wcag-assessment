@@ -1,4 +1,4 @@
-import { css, cx } from 'styled-system/css';
+import { css } from 'styled-system/css';
 
 import { copy, type SessionFilterId, sessionFilters } from '../data/fixtures';
 
@@ -22,6 +22,11 @@ const chipClass = css({
   position: 'relative',
   textStyle: 't_small',
   userSelect: 'none',
+  '&[data-selected=true]': {
+    bg: 'surface.brand',
+    borderColor: 'border.brand',
+    color: 'text.on_brand',
+  },
   _focusWithin: {
     outlineColor: 'focus.default',
     outlineOffset: '0.125rem',
@@ -29,13 +34,15 @@ const chipClass = css({
     outlineWidth: '0.125rem',
   },
   _hover: { bg: 'surface.subtle' },
+  '&[data-selected=true]:hover': {
+    bg: 'action.brand_hover',
+  },
 });
 
-const selectedChipClass = css({
-  bg: 'surface.brand',
-  borderColor: 'border.brand',
-  color: 'text.on_brand',
-  _hover: { bg: 'action.brand_hover' },
+const filterOptionClass = css({
+  flex: '1',
+  justifyContent: 'center',
+  minW: '0',
 });
 
 export function SessionFilters({ activeFilter, onFilterChange }: SessionFiltersProps) {
@@ -55,11 +62,8 @@ export function SessionFilters({ activeFilter, onFilterChange }: SessionFiltersP
           return (
             <label
               key={filter.id}
-              className={cx(
-                chipClass,
-                css({ flex: '1', justifyContent: 'center', minW: '0' }),
-                isSelected && selectedChipClass,
-              )}
+              className={`${chipClass} ${filterOptionClass}`}
+              data-selected={isSelected}
             >
               <input
                 type="radio"

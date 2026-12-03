@@ -23,8 +23,8 @@ const colors = defineSemanticTokens.colors({
     scrim: sv('rgba(22, 25, 35, 0.6)', 'rgba(22, 25, 35, 0.6)'),
   },
   border: {
-    primary: sv('#d7d9de', '#5f6573'),
-    secondary: sv('rgba(215, 217, 225, 0.4)', 'rgba(183, 185, 198, 0.4)'),
+    primary: sv('#767c89', '#858b99'),
+    secondary: sv('#858b99', '#9096a3'),
     brand: sv('#5329ff', '#6e49ff'),
     selected: sv('#5329ff', '#6e49ff'),
   },

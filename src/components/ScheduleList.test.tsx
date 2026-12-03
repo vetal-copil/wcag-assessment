@@ -11,6 +11,9 @@ describe('ScheduleList', () => {
 
     const heatOneButton = screen.getByRole('button', { name: 'Details for Heat 1' });
     const heatTwoButton = screen.getByRole('button', { name: 'Details for Heat 2' });
+    expect(heatOneButton).toHaveClass('ml_auto');
+    expect(heatOneButton).toHaveClass('bg_surface.brand');
+    expect(heatOneButton).toHaveClass('c_text.on_brand');
     const heatOnePanel = document.getElementById('session-detail-heat-1');
     expect(heatOneButton).toHaveAttribute('aria-expanded', 'false');
     expect(heatOneButton).toHaveAttribute('aria-controls', 'session-detail-heat-1');
@@ -24,6 +27,7 @@ describe('ScheduleList', () => {
     expect(heatOnePanel).toHaveAttribute('aria-hidden', 'false');
     expect(heatOnePanel).not.toHaveAttribute('inert');
     expect(heatOnePanel).toHaveAttribute('data-expanded', 'true');
+    expect(heatOnePanel).toHaveClass('bg_surface.base_alt');
     expect(screen.getByText('First run starts at 10:15.')).toBeInTheDocument();
     expect(document.getElementById('session-detail-heat-2')).toHaveAttribute('aria-hidden', 'true');
 

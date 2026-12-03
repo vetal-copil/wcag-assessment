@@ -9,18 +9,18 @@ export interface AlertsModalProps {
 }
 
 const closeButtonClass = css({
-  alignSelf: 'flex-start',
-  bg: 'surface.base',
-  borderColor: 'border.primary',
+  alignSelf: 'flex-end',
+  bg: 'surface.brand',
+  borderColor: 'border.brand',
   borderRadius: 'md',
   borderStyle: 'solid',
   borderWidth: 'xs',
-  color: 'text.primary',
+  color: 'text.on_brand',
   cursor: 'pointer',
   h: '11',
   px: '4',
   textStyle: 't_small_b',
-  _hover: { bg: 'surface.subtle' },
+  _hover: { bg: 'action.brand_hover' },
   _focusVisible: {
     outlineColor: 'focus.default',
     outlineOffset: '0.125rem',

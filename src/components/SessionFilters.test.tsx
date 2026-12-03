@@ -12,8 +12,9 @@ describe('SessionFilters', () => {
     expect(screen.getByRole('radio', { name: 'All sessions' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Live only' })).not.toBeChecked();
     expect(screen.getByRole('radio', { name: 'Finished' })).not.toBeChecked();
-    expect(screen.getByRole('radio', { name: 'All sessions' }).closest('label')).toHaveTextContent(
-      'All sessions ✓',
+    expect(screen.getByRole('radio', { name: 'All sessions' }).closest('label')).toHaveAttribute(
+      'data-selected',
+      'true',
     );
   });
 
@@ -24,16 +25,41 @@ describe('SessionFilters', () => {
     );
 
     for (const option of options) {
-      expect(option).toHaveClass('flex_1');
-      expect(option).toHaveClass('min-w_0');
+      expect(option).toHaveClass('flex_1', 'min-w_0');
     }
 
     rerender(<SessionFilters activeFilter="finished" onFilterChange={vi.fn()} />);
 
     for (const option of options) {
-      expect(option).toHaveClass('flex_1');
-      expect(option).toHaveClass('min-w_0');
+      expect(option).toHaveClass('flex_1', 'min-w_0');
     }
+  });
+
+  it('keeps the selected filter text visible against its brand background', () => {
+    const { rerender } = render(<SessionFilters activeFilter="all" onFilterChange={vi.fn()} />);
+
+    const filterNames = ['Live only', 'All sessions', 'Finished'];
+    const expectSelection = (selectedName: string) => {
+      for (const name of filterNames) {
+        const radio = screen.getByRole('radio', { name });
+        const label = radio.closest('label');
+        const isSelected = name === selectedName;
+
+        expect(radio).toHaveProperty('checked', isSelected);
+        expect(label).toHaveAttribute('data-selected', String(isSelected));
+        if (isSelected) {
+          expect(label).toHaveTextContent(`${name} ✓`);
+        } else {
+          expect(label).not.toHaveTextContent('✓');
+        }
+      }
+    };
+
+    expectSelection('All sessions');
+    rerender(<SessionFilters activeFilter="live" onFilterChange={vi.fn()} />);
+    expectSelection('Live only');
+    rerender(<SessionFilters activeFilter="finished" onFilterChange={vi.fn()} />);
+    expectSelection('Finished');
   });
 
   it('notifies the parent when the selected filter changes', () => {

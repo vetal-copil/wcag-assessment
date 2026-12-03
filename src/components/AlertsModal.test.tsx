@@ -16,6 +16,8 @@ describe('AlertsModal', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Alert preferences' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog).toHaveClass('bg_surface.elevated');
+    expect(dialog.parentElement).toHaveClass('bg_surface.scrim');
     expect(screen.getByRole('checkbox', { name: 'Heat changes' })).toHaveFocus();
 
     fireEvent.keyDown(dialog, { key: 'Escape' });
@@ -31,6 +33,9 @@ describe('AlertsModal', () => {
 
     const heatChanges = screen.getByRole('checkbox', { name: 'Heat changes' });
     const closeButton = screen.getByRole('button', { name: 'Close' });
+    expect(closeButton).toHaveClass('as_flex-end');
+    expect(closeButton).toHaveClass('bg_surface.brand');
+    expect(closeButton).toHaveClass('c_text.on_brand');
 
     heatChanges.focus();
     fireEvent.keyDown(heatChanges, { key: 'Tab', shiftKey: true });
