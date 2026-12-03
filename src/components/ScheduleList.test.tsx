@@ -11,21 +11,27 @@ describe('ScheduleList', () => {
 
     const heatOneButton = screen.getByRole('button', { name: 'Details for Heat 1' });
     const heatTwoButton = screen.getByRole('button', { name: 'Details for Heat 2' });
+    const heatOnePanel = document.getElementById('session-detail-heat-1');
     expect(heatOneButton).toHaveAttribute('aria-expanded', 'false');
     expect(heatOneButton).toHaveAttribute('aria-controls', 'session-detail-heat-1');
     expect(heatTwoButton).toHaveAttribute('aria-controls', 'session-detail-heat-2');
+    expect(heatOnePanel).toHaveAttribute('aria-hidden', 'true');
+    expect(heatOnePanel).toHaveAttribute('inert');
+    expect(heatOnePanel).toHaveAttribute('data-expanded', 'false');
 
     fireEvent.click(heatOneButton);
     expect(heatOneButton).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText('First run starts at 10:15.')).toHaveAttribute(
-      'id',
-      'session-detail-heat-1',
-    );
-    expect(screen.queryByText('Both runs are complete.')).not.toBeInTheDocument();
+    expect(heatOnePanel).toHaveAttribute('aria-hidden', 'false');
+    expect(heatOnePanel).not.toHaveAttribute('inert');
+    expect(heatOnePanel).toHaveAttribute('data-expanded', 'true');
+    expect(screen.getByText('First run starts at 10:15.')).toBeInTheDocument();
+    expect(document.getElementById('session-detail-heat-2')).toHaveAttribute('aria-hidden', 'true');
 
     fireEvent.click(heatOneButton);
     expect(heatOneButton).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText('First run starts at 10:15.')).not.toBeInTheDocument();
+    expect(heatOnePanel).toHaveAttribute('aria-hidden', 'true');
+    expect(heatOnePanel).toHaveAttribute('inert');
+    expect(heatOnePanel).toHaveAttribute('data-expanded', 'false');
   });
 
   it('renders an empty list when no sessions match', () => {

@@ -53,7 +53,14 @@ export function SessionFilters({ activeFilter, onFilterChange }: SessionFiltersP
           const isSelected = filter.id === activeFilter;
 
           return (
-            <label key={filter.id} className={cx(chipClass, isSelected && selectedChipClass)}>
+            <label
+              key={filter.id}
+              className={cx(
+                chipClass,
+                css({ flex: '1', justifyContent: 'center', minW: '0' }),
+                isSelected && selectedChipClass,
+              )}
+            >
               <input
                 type="radio"
                 name="session-filter"

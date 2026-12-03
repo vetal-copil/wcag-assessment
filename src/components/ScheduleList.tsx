@@ -27,6 +27,26 @@ const detailsButtonClass = css({
   },
 });
 
+const detailsPanelClass = css({
+  display: 'grid',
+  flexBasis: '100%',
+  gridTemplateRows: '0fr',
+  opacity: '0',
+  transition: 'grid-template-rows 250ms ease, opacity 250ms ease',
+  _motionReduce: {
+    transition: 'none',
+  },
+  '&[data-expanded=true]': {
+    gridTemplateRows: '1fr',
+    opacity: '1',
+  },
+});
+
+const detailsContentClass = css({
+  minH: '0',
+  overflow: 'hidden',
+});
+
 export function ScheduleList({ sessions }: ScheduleListProps) {
   const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set());
 
@@ -88,19 +108,26 @@ export function ScheduleList({ sessions }: ScheduleListProps) {
             >
               {copy.details}
             </button>
-            {isExpanded && (
-              <p
-                id={`session-detail-${session.id}`}
-                className={css({
-                  color: 'text.primary',
-                  flexBasis: '100%',
-                  textStyle: 't_small',
-                  w: 'full',
-                })}
-              >
-                {session.detail}
-              </p>
-            )}
+            <div
+              id={`session-detail-${session.id}`}
+              aria-hidden={!isExpanded}
+              inert={!isExpanded}
+              data-expanded={isExpanded}
+              className={detailsPanelClass}
+            >
+              <div className={detailsContentClass}>
+                <p
+                  className={css({
+                    color: 'text.primary',
+                    pt: '3',
+                    textStyle: 't_small',
+                    w: 'full',
+                  })}
+                >
+                  {session.detail}
+                </p>
+              </div>
+            </div>
           </li>
         );
       })}

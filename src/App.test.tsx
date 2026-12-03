@@ -210,7 +210,8 @@ describe('Championship Day', () => {
     expect(heatOneDetails).toHaveAttribute('aria-expanded', 'true');
 
     await user.keyboard('{Enter}');
-    expect(screen.queryByText('First run starts at 10:15.')).not.toBeInTheDocument();
+    expect(document.getElementById('session-detail-heat-1')).toHaveAttribute('aria-hidden', 'true');
+    expect(document.getElementById('session-detail-heat-1')).toHaveAttribute('inert');
     expect(heatOneDetails).toHaveAttribute('aria-expanded', 'false');
   });
 

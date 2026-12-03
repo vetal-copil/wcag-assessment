@@ -17,6 +17,25 @@ describe('SessionFilters', () => {
     );
   });
 
+  it('keeps all filter options the same width when the selected option changes', () => {
+    const { rerender } = render(<SessionFilters activeFilter="all" onFilterChange={vi.fn()} />);
+    const options = ['Live only', 'All sessions', 'Finished'].map((name) =>
+      screen.getByRole('radio', { name }).closest('label'),
+    );
+
+    for (const option of options) {
+      expect(option).toHaveClass('flex_1');
+      expect(option).toHaveClass('min-w_0');
+    }
+
+    rerender(<SessionFilters activeFilter="finished" onFilterChange={vi.fn()} />);
+
+    for (const option of options) {
+      expect(option).toHaveClass('flex_1');
+      expect(option).toHaveClass('min-w_0');
+    }
+  });
+
   it('notifies the parent when the selected filter changes', () => {
     const onFilterChange = vi.fn();
     render(<SessionFilters activeFilter="all" onFilterChange={onFilterChange} />);
