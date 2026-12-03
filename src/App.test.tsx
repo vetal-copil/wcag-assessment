@@ -82,6 +82,7 @@ describe('Championship Day', () => {
 
     await user.click(screen.getByRole('tab', { name: 'Results' }));
 
+    expect(document.getElementById('view-panel-schedule')).toHaveClass('d_none');
     expect(screen.getByText('Lena Berg')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Scrollable heat results' })).toHaveAttribute(
       'tabindex',
@@ -140,6 +141,8 @@ describe('Championship Day', () => {
         expect(panel).toHaveAttribute('hidden');
       }
     }
+
+    expect(document.getElementById('view-panel-schedule')).toHaveClass('d_flex');
   });
 
   it('labels result standings with text and exposes sortable table headers', async () => {

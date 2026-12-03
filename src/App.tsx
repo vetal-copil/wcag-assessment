@@ -46,7 +46,7 @@ export function App() {
           tabIndex={0}
           hidden={activeView !== 'schedule'}
           className={css({
-            display: 'flex',
+            display: activeView === 'schedule' ? 'flex' : 'none',
             flexDirection: 'column',
             gap: '4',
           })}
