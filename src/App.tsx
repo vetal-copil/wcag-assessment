@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { css } from 'styled-system/css';
 import { Stack } from 'styled-system/jsx';
 
@@ -23,6 +24,7 @@ export function App() {
 
   return (
     <main
+      inert={isAlertsOpen}
       className={css({
         color: 'text.primary',
         maxW: { md: '48rem' },
@@ -34,7 +36,7 @@ export function App() {
     >
       <Stack gap="6">
         <SiteHeader onManageAlerts={() => setIsAlertsOpen(true)} />
-        {isAlertsOpen && <AlertsModal onClose={handleCloseAlerts} />}
+        {isAlertsOpen && createPortal(<AlertsModal onClose={handleCloseAlerts} />, document.body)}
         <ViewSwitcher activeView={activeView} onViewChange={setActiveView} />
         <section
           id="view-panel-schedule"

@@ -219,9 +219,13 @@ describe('Championship Day', () => {
     const user = userEvent.setup();
     render(<App />);
 
+    const main = screen.getByRole('main');
+    expect(main).not.toHaveAttribute('inert');
     await user.click(screen.getByRole('button', { name: 'Manage alerts' }));
     const dialog = screen.getByRole('dialog', { name: 'Alert preferences' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(main).not.toContainElement(dialog);
+    expect(main).toHaveAttribute('inert');
     expect(screen.getByRole('checkbox', { name: 'Heat changes' })).toHaveFocus();
     expect(screen.getByRole('checkbox', { name: 'Heat changes' })).not.toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Medal ceremonies' })).not.toBeChecked();
@@ -235,6 +239,7 @@ describe('Championship Day', () => {
 
     await user.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(main).not.toHaveAttribute('inert');
     const manageAlerts = screen.getByRole('button', { name: 'Manage alerts' });
     expect(manageAlerts).toHaveFocus();
 
