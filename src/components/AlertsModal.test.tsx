@@ -1,0 +1,43 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+import { AlertsModal } from './AlertsModal';
+
+describe('AlertsModal', () => {
+  it('names the modal, focuses its first control, and restores focus on close', () => {
+    const onClose = vi.fn();
+    const opener = document.createElement('button');
+    opener.type = 'button';
+    opener.textContent = 'Open alerts';
+    document.body.append(opener);
+    opener.focus();
+    const { unmount } = render(<AlertsModal onClose={onClose} />);
+
+    const dialog = screen.getByRole('dialog', { name: 'Alert preferences' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('checkbox', { name: 'Heat changes' })).toHaveFocus();
+
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledExactlyOnceWith();
+
+    unmount();
+    expect(opener).toHaveFocus();
+    opener.remove();
+  });
+
+  it('wraps keyboard focus at both ends of the dialog', () => {
+    render(<AlertsModal onClose={vi.fn()} />);
+
+    const heatChanges = screen.getByRole('checkbox', { name: 'Heat changes' });
+    const closeButton = screen.getByRole('button', { name: 'Close' });
+
+    heatChanges.focus();
+    fireEvent.keyDown(heatChanges, { key: 'Tab', shiftKey: true });
+    expect(closeButton).toHaveFocus();
+
+    closeButton.focus();
+    fireEvent.keyDown(closeButton, { key: 'Tab' });
+    expect(heatChanges).toHaveFocus();
+  });
+});

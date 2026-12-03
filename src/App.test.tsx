@@ -11,6 +11,8 @@ describe('Championship Day', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Championship Day' })).toBeInTheDocument();
+    expect(screen.getByText("Alpine skiing — women's slalom")).toBeInTheDocument();
+    expect(screen.getByText('12 February')).toBeInTheDocument();
     expect(
       screen.getByRole('img', {
         name: 'Alpine skiing course with 58 gates and a vertical drop of 180 m',
@@ -34,6 +36,30 @@ describe('Championship Day', () => {
 
     expect(screen.getByText('Heat 2')).toBeInTheDocument();
     expect(screen.queryByText('Heat 1')).not.toBeInTheDocument();
+    expect(screen.queryByText('Heat 3')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 1 session.');
+  });
+
+  it('exposes the selected session filter and restores all sessions when reset', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const filterGroup = screen.getByRole('group', { name: 'Filter sessions' });
+    expect(filterGroup).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'All sessions' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Live only' })).not.toBeChecked();
+    expect(screen.getByRole('radio', { name: 'All sessions' }).closest('label')).toHaveTextContent(
+      'All sessions ✓',
+    );
+
+    await user.click(screen.getByRole('radio', { name: 'Finished' }));
+    await user.click(screen.getByRole('radio', { name: 'All sessions' }));
+
+    expect(screen.getByRole('radio', { name: 'All sessions' })).toBeChecked();
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 3 sessions.');
+    expect(screen.getByText('Heat 1')).toBeInTheDocument();
+    expect(screen.getByText('Heat 2')).toBeInTheDocument();
+    expect(screen.getByText('Heat 3')).toBeInTheDocument();
   });
 
   it('changes the single-choice session filter with the keyboard', async () => {
@@ -67,12 +93,53 @@ describe('Championship Day', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    screen.getByRole('tab', { name: 'Schedule' }).focus();
+    const scheduleTab = screen.getByRole('tab', { name: 'Schedule' });
+    const resultsTab = screen.getByRole('tab', { name: 'Results' });
+    const medalsTab = screen.getByRole('tab', { name: 'Medals' });
+    scheduleTab.focus();
     await user.keyboard('{ArrowRight}');
 
-    expect(screen.getByRole('tab', { name: 'Results' })).toHaveAttribute('aria-selected', 'true');
+    expect(resultsTab).toHaveFocus();
+    expect(resultsTab).toHaveAttribute('aria-selected', 'true');
+    expect(resultsTab).toHaveAttribute('tabindex', '0');
+    expect(scheduleTab).toHaveAttribute('tabindex', '-1');
     expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'view-tab-results');
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'view-panel-results');
     expect(screen.getByText('Lena Berg')).toBeInTheDocument();
+
+    await user.keyboard('{End}');
+    expect(medalsTab).toHaveFocus();
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'view-tab-medals');
+
+    await user.keyboard('{Home}');
+    expect(scheduleTab).toHaveFocus();
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'view-tab-schedule');
+
+    await user.keyboard('{ArrowLeft}');
+    expect(medalsTab).toHaveFocus();
+    expect(medalsTab).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('associates each tab with its panel and keeps inactive tabs out of the tab order', () => {
+    render(<App />);
+
+    const tablist = screen.getByRole('tablist', { name: 'Championship views' });
+    expect(tablist).toHaveAttribute('aria-orientation', 'horizontal');
+
+    for (const tab of screen.getAllByRole('tab')) {
+      const panelId = tab.getAttribute('aria-controls');
+      expect(panelId).not.toBeNull();
+      const panel = document.getElementById(panelId ?? '');
+      expect(panel).toHaveAttribute('aria-labelledby', tab.id);
+
+      if (tab.getAttribute('aria-selected') === 'true') {
+        expect(tab).toHaveAttribute('tabindex', '0');
+        expect(panel).not.toHaveAttribute('hidden');
+      } else {
+        expect(tab).toHaveAttribute('tabindex', '-1');
+        expect(panel).toHaveAttribute('hidden');
+      }
+    }
   });
 
   it('labels result standings with text and exposes sortable table headers', async () => {
@@ -84,12 +151,33 @@ describe('Championship Day', () => {
     expect(screen.getByRole('rowheader', { name: 'Lena Berg' })).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: 'Qualified' })).toHaveLength(2);
     expect(screen.getAllByRole('cell', { name: 'Eliminated' })).toHaveLength(2);
+    expect(screen.getByRole('columnheader', { name: 'Rank' })).toHaveAttribute(
+      'aria-sort',
+      'ascending',
+    );
+    expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Lena Berg');
 
     await user.click(screen.getByRole('button', { name: 'Sort by Bib' }));
     expect(screen.getByRole('columnheader', { name: 'Bib' })).toHaveAttribute(
       'aria-sort',
       'descending',
     );
+    expect(screen.getByRole('columnheader', { name: 'Rank' })).not.toHaveAttribute('aria-sort');
+    expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Hana Novak');
+
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('columnheader', { name: 'Bib' })).toHaveAttribute(
+      'aria-sort',
+      'ascending',
+    );
+    expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Sofia Rossi');
+
+    await user.click(screen.getByRole('button', { name: 'Sort by Rank' }));
+    expect(screen.getByRole('columnheader', { name: 'Rank' })).toHaveAttribute(
+      'aria-sort',
+      'descending',
+    );
+    expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Hana Novak');
   });
 
   it('shows the medal ceremonies note when Medals is chosen', async () => {
@@ -114,9 +202,16 @@ describe('Championship Day', () => {
       throw new Error('Expected a Details control');
     }
 
+    expect(heatOneDetails).toHaveAttribute('aria-expanded', 'false');
+    expect(heatOneDetails).toHaveAttribute('aria-controls', 'session-detail-heat-1');
     await user.click(heatOneDetails);
 
     expect(screen.getByText('First run starts at 10:15.')).toBeInTheDocument();
+    expect(heatOneDetails).toHaveAttribute('aria-expanded', 'true');
+
+    await user.keyboard('{Enter}');
+    expect(screen.queryByText('First run starts at 10:15.')).not.toBeInTheDocument();
+    expect(heatOneDetails).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('opens and closes alert preferences', async () => {
@@ -127,11 +222,15 @@ describe('Championship Day', () => {
     const dialog = screen.getByRole('dialog', { name: 'Alert preferences' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(screen.getByRole('checkbox', { name: 'Heat changes' })).toHaveFocus();
+    expect(screen.getByRole('checkbox', { name: 'Heat changes' })).not.toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Medal ceremonies' })).not.toBeChecked();
 
     await user.keyboard('{Shift>}{Tab}{/Shift}');
     expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus();
     await user.keyboard('{Tab}');
     expect(screen.getByRole('checkbox', { name: 'Heat changes' })).toHaveFocus();
+    await user.keyboard(' ');
+    expect(screen.getByRole('checkbox', { name: 'Heat changes' })).toBeChecked();
 
     await user.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -150,7 +249,7 @@ describe('Championship Day', () => {
 
     await user.click(screen.getByRole('button', { name: 'Copy link' }));
 
-    expect(screen.getByText('Link copied')).toBeInTheDocument();
+    expect(screen.getByText('Link copied').closest('[role="status"]')).toBeInTheDocument();
   });
 
   it('exposes the save event toggle state', async () => {
@@ -161,6 +260,8 @@ describe('Championship Day', () => {
     expect(saveButton).toHaveAttribute('aria-pressed', 'false');
     await user.click(saveButton);
     expect(saveButton).toHaveAttribute('aria-pressed', 'true');
+    await user.keyboard(' ');
+    expect(saveButton).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('has no WCAG 2.1 A/AA axe violations in the main views and dialog', async () => {
@@ -183,6 +284,11 @@ describe('Championship Day', () => {
     await user.click(screen.getByRole('tab', { name: 'Medals' }));
     await checkAccessibility();
     await user.click(screen.getByRole('tab', { name: 'Schedule' }));
+    await user.click(screen.getByRole('radio', { name: 'Live only' }));
+    await checkAccessibility();
+    await user.click(screen.getByRole('radio', { name: 'Finished' }));
+    await checkAccessibility();
+    await user.click(screen.getByRole('radio', { name: 'All sessions' }));
     await user.click(screen.getByRole('button', { name: 'Manage alerts' }));
     await checkAccessibility();
   });
