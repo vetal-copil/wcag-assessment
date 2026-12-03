@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { ResultsTable } from './ResultsTable';
 
 const firstResultRow = () => {
-  const row = screen.getByRole('table').querySelector('tbody tr');
+  const row = screen.getByRole('table').querySelector<HTMLElement>('tbody tr');
   if (!row) {
     throw new Error('Expected a results row');
   }
