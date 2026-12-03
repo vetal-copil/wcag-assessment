@@ -1,0 +1,12 @@
+.env
+coverage/
+dist/
+.panda/
+node_modules/
+*.tsbuildinfo
+
+# IDE settings
+.idea/
+
+# npm lockfile (this project uses pnpm)
+package-lock.json

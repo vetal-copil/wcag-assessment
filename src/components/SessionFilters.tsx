@@ -1,0 +1,90 @@
+import { css, cx } from 'styled-system/css';
+
+import { copy, type SessionFilterId, sessionFilters } from '../data/fixtures';
+
+export interface SessionFiltersProps {
+  activeFilter: SessionFilterId;
+  onFilterChange: (filter: SessionFilterId) => void;
+}
+
+const chipClass = css({
+  alignItems: 'center',
+  bg: 'surface.base',
+  borderColor: 'border.primary',
+  borderRadius: 'full',
+  borderStyle: 'solid',
+  borderWidth: 'xs',
+  color: 'text.primary',
+  cursor: 'pointer',
+  display: 'inline-flex',
+  h: '11',
+  px: '4',
+  textStyle: 't_small',
+  userSelect: 'none',
+  _focusWithin: {
+    outlineColor: 'focus.default',
+    outlineOffset: '0.125rem',
+    outlineStyle: 'solid',
+    outlineWidth: '0.125rem',
+  },
+  _hover: { bg: 'surface.subtle' },
+  _focusVisible: {
+    outlineColor: 'focus.default',
+    outlineOffset: '0.125rem',
+    outlineStyle: 'solid',
+    outlineWidth: '0.125rem',
+  },
+});
+
+const selectedChipClass = css({
+  bg: 'surface.brand',
+  borderColor: 'border.brand',
+  color: 'text.on_brand',
+  _hover: { bg: 'action.brand_hover' },
+});
+
+export function SessionFilters({ activeFilter, onFilterChange }: SessionFiltersProps) {
+  return (
+    <fieldset className={css({ border: '0', m: '0', p: '0' })}>
+      <legend className={css({ srOnly: true })}>{copy.filterSessions}</legend>
+      <div
+        className={css({
+          display: 'flex',
+          flexDirection: { base: 'column', md: 'row' },
+          gap: '2',
+        })}
+      >
+      {sessionFilters.map((filter) => {
+        const isSelected = filter.id === activeFilter;
+
+        return (
+          <label
+            key={filter.id}
+            className={cx(chipClass, isSelected && selectedChipClass)}
+          >
+            <input
+              type="radio"
+              name="session-filter"
+              value={filter.id}
+              checked={isSelected}
+              onChange={() => onFilterChange(filter.id)}
+              className={css({
+                cursor: 'pointer',
+                h: 'full',
+                inset: '0',
+                m: '0',
+                opacity: '0',
+                position: 'absolute',
+                w: 'full',
+              })}
+            />
+            <span className={css({ pointerEvents: 'none' })}>{filter.label}</span>
+          </label>
+        );
+      })}
+      </div>
+    </fieldset>
+  );
+}
+
+SessionFilters.displayName = 'SessionFilters';
