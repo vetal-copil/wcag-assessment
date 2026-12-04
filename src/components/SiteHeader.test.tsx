@@ -32,12 +32,12 @@ describe('SiteHeader', () => {
 
     const copyStatus = container.querySelector('[role="status"]');
     expect(copyStatus).toBeInTheDocument();
-    expect(copyStatus).toHaveAttribute('aria-hidden', 'true');
+    expect(copyStatus).not.toHaveAttribute('aria-hidden');
+    expect(copyStatus).toHaveTextContent('');
 
     fireEvent.click(screen.getByRole('button', { name: 'Copy link' }));
     expect(screen.getByRole('status')).toBe(copyStatus);
     expect(copyStatus).toHaveTextContent('Link copied');
-    expect(copyStatus).toHaveAttribute('aria-hidden', 'false');
 
     fireEvent.click(screen.getByRole('button', { name: 'Manage alerts' }));
     expect(onManageAlerts).toHaveBeenCalledTimes(1);
@@ -58,7 +58,7 @@ describe('SiteHeader', () => {
       expect(screen.getByRole('status')).toHaveTextContent('Link copied');
 
       act(() => vi.advanceTimersByTime(1));
-      expect(screen.queryByRole('status')).not.toBeInTheDocument();
+      expect(screen.queryByText('Link copied')).not.toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }

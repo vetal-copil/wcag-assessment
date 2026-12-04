@@ -116,6 +116,8 @@ export function AlertsModal({ onClose }: AlertsModalProps) {
           borderWidth: 'xs',
           color: 'text.primary',
           maxW: '24rem',
+          maxH: 'full',
+          overflowY: 'auto',
           p: '6',
           w: 'full',
         })}

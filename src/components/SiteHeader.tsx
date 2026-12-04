@@ -158,7 +158,6 @@ export function SiteHeader({ onManageAlerts }: SiteHeaderProps) {
           </Flex>
           <p
             role="status"
-            aria-hidden={!hasCopiedLink}
             className={css({
               color: 'text.primary',
               minH: '1.25rem',

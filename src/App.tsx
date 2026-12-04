@@ -25,16 +25,16 @@ export function App() {
   return (
     <main
       inert={isAlertsOpen}
-      className={css({
+      className={`app-main ${css({
         color: 'text.primary',
         maxW: { md: '48rem' },
         mx: 'auto',
         px: { base: '4', md: '8' },
         py: { base: '6', md: '8' },
         w: 'full',
-      })}
+      })}`}
     >
-      <Stack gap="6">
+      <Stack gap="6" className="app-layout">
         <SiteHeader onManageAlerts={() => setIsAlertsOpen(true)} />
         {isAlertsOpen && createPortal(<AlertsModal onClose={handleCloseAlerts} />, document.body)}
         <ViewSwitcher activeView={activeView} onViewChange={setActiveView} />
@@ -47,6 +47,7 @@ export function App() {
           hidden={activeView !== 'schedule'}
           className={css({
             display: activeView === 'schedule' ? 'flex' : 'none',
+            flex: '1',
             flexDirection: 'column',
             gap: '4',
           })}

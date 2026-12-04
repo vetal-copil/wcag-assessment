@@ -11,3 +11,37 @@ body {
   background-color: var(--colors-surface-base);
   color: var(--colors-text-primary);
 }
+
+.app-main {
+  min-height: 100dvh;
+}
+
+.app-layout {
+  min-height: 100dvh;
+}
+
+.schedule-scroll-region {
+  display: block;
+  min-height: auto;
+  overflow: visible;
+}
+
+@media (min-width: 64rem) and (min-height: 48rem) {
+  .app-main {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-layout {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .schedule-scroll-region {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}

@@ -58,6 +58,7 @@ export const copy = {
   copyLink: 'Copy link',
   views: 'Championship views',
   scrollResults: 'Scrollable heat results',
+  sessionSchedule: 'Session schedule',
 } as const;
 
 export const views: readonly ViewOption[] = [

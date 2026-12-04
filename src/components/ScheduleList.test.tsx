@@ -6,6 +6,16 @@ import { sessions } from '../data/fixtures';
 import { ScheduleList } from './ScheduleList';
 
 describe('ScheduleList', () => {
+  it('provides a keyboard-focusable scrolling region around the session list', () => {
+    render(<ScheduleList sessions={sessions} />);
+
+    const scheduleRegion = screen.getByRole('region', { name: 'Session schedule' });
+    expect(scheduleRegion).toHaveAttribute('tabindex', '0');
+    expect(scheduleRegion).toHaveClass('schedule-scroll-region');
+    expect(scheduleRegion).toContainElement(screen.getByRole('list'));
+    expect(scheduleRegion).toContainElement(screen.getByText('Heat 1'));
+  });
+
   it('gives each detail disclosure a session-specific name and controlled panel', () => {
     render(<ScheduleList sessions={sessions} />);
 

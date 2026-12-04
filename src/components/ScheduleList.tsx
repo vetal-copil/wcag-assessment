@@ -74,94 +74,112 @@ export function ScheduleList({ sessions }: ScheduleListProps) {
   };
 
   return (
-    <ul
-      className={css({
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '3',
-        listStyle: 'none',
-        m: '0',
-        p: '0',
-      })}
+    <section
+      aria-label={copy.sessionSchedule}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: focus lets keyboard users scroll this region
+      tabIndex={0}
+      className={`schedule-scroll-region ${css({
+        _focusVisible: {
+          outlineColor: 'focus.default',
+          outlineOffset: '0.125rem',
+          outlineStyle: 'solid',
+          outlineWidth: '0.125rem',
+        },
+      })}`}
     >
-      {sessions.map((session) => {
-        const isExpanded = expandedIds.has(session.id);
+      <ul
+        className={css({
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '3',
+          listStyle: 'none',
+          m: '0',
+          p: '0',
+        })}
+      >
+        {sessions.map((session) => {
+          const isExpanded = expandedIds.has(session.id);
 
-        return (
-          <li
-            key={session.id}
-            className={css({
-              alignItems: { md: 'center' },
-              bg: 'surface.base',
-              borderColor: 'border.secondary',
-              borderRadius: 'lg',
-              borderStyle: 'solid',
-              borderWidth: 'xs',
-              display: 'flex',
-              flexDirection: { base: 'column', md: 'row' },
-              flexWrap: 'wrap',
-              gap: '3',
-              p: '4',
-            })}
-          >
-            <h2 className={css({ color: 'text.primary', textStyle: 'h_small' })}>{session.name}</h2>
-            <p className={css({ color: 'text.secondary', textStyle: 't_small' })}>
-              {session.venue}
-            </p>
-            <p className={css({ color: 'text.primary', textStyle: 't_small' })}>{session.status}</p>
-            <button
-              type="button"
-              aria-expanded={isExpanded}
-              aria-controls={`session-detail-${session.id}`}
-              aria-label={copy.detailsFor(session.name)}
-              className={detailsButtonClass}
-              onClick={() => handleToggle(session.id)}
+          return (
+            <li
+              key={session.id}
+              className={css({
+                alignItems: { md: 'center' },
+                bg: 'surface.base',
+                borderColor: 'border.secondary',
+                borderRadius: 'lg',
+                borderStyle: 'solid',
+                borderWidth: 'xs',
+                display: 'flex',
+                flexDirection: { base: 'column', md: 'row' },
+                flexWrap: 'wrap',
+                gap: '3',
+                p: '4',
+              })}
             >
-              {copy.details}
-              <svg
-                aria-hidden="true"
-                focusable="false"
-                data-expanded={isExpanded}
-                viewBox="0 0 16 16"
-                className={css({
-                  fill: 'none',
-                  h: '4',
-                  stroke: 'currentColor',
-                  strokeLinecap: 'round',
-                  strokeLinejoin: 'round',
-                  strokeWidth: '2',
-                  transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 200ms ease',
-                  w: '4',
-                  _motionReduce: { transition: 'none' },
-                })}
+              <h2 className={css({ color: 'text.primary', textStyle: 'h_small' })}>
+                {session.name}
+              </h2>
+              <p className={css({ color: 'text.secondary', textStyle: 't_small' })}>
+                {session.venue}
+              </p>
+              <p className={css({ color: 'text.primary', textStyle: 't_small' })}>
+                {session.status}
+              </p>
+              <button
+                type="button"
+                aria-expanded={isExpanded}
+                aria-controls={`session-detail-${session.id}`}
+                aria-label={copy.detailsFor(session.name)}
+                className={detailsButtonClass}
+                onClick={() => handleToggle(session.id)}
               >
-                <path d="m3 6 5 5 5-5" />
-              </svg>
-            </button>
-            <div
-              id={`session-detail-${session.id}`}
-              aria-hidden={!isExpanded}
-              inert={!isExpanded}
-              data-expanded={isExpanded}
-              className={detailsPanelClass}
-            >
-              <div className={detailsContentClass}>
-                <p
+                {copy.details}
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  data-expanded={isExpanded}
+                  viewBox="0 0 16 16"
                   className={css({
-                    color: 'text.primary',
-                    textStyle: 't_small',
-                    w: 'full',
+                    fill: 'none',
+                    h: '4',
+                    stroke: 'currentColor',
+                    strokeLinecap: 'round',
+                    strokeLinejoin: 'round',
+                    strokeWidth: '2',
+                    transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 200ms ease',
+                    w: '4',
+                    _motionReduce: { transition: 'none' },
                   })}
                 >
-                  {session.detail}
-                </p>
+                  <path d="m3 6 5 5 5-5" />
+                </svg>
+              </button>
+              <div
+                id={`session-detail-${session.id}`}
+                aria-hidden={!isExpanded}
+                inert={!isExpanded}
+                data-expanded={isExpanded}
+                className={detailsPanelClass}
+              >
+                <div className={detailsContentClass}>
+                  <p
+                    className={css({
+                      color: 'text.primary',
+                      textStyle: 't_small',
+                      w: 'full',
+                    })}
+                  >
+                    {session.detail}
+                  </p>
+                </div>
               </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

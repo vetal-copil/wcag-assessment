@@ -23,6 +23,7 @@ describe('Championship Day', () => {
   it('shows every heat on the schedule', () => {
     render(<App />);
 
+    expect(screen.getByRole('main')).toHaveClass('app-main');
     expect(screen.getByText('Heat 1')).toBeInTheDocument();
     expect(screen.getByText('Heat 2')).toBeInTheDocument();
     expect(screen.getByText('Heat 3')).toBeInTheDocument();
@@ -37,7 +38,7 @@ describe('Championship Day', () => {
     expect(screen.getByText('Heat 2')).toBeInTheDocument();
     expect(screen.queryByText('Heat 1')).not.toBeInTheDocument();
     expect(screen.queryByText('Heat 3')).not.toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Showing 1 session.');
+    expect(screen.getByText('Showing 1 session.').closest('[role="status"]')).toBeInTheDocument();
   });
 
   it('exposes the selected session filter and restores all sessions when reset', async () => {
@@ -56,7 +57,7 @@ describe('Championship Day', () => {
     await user.click(screen.getByRole('radio', { name: 'All sessions' }));
 
     expect(screen.getByRole('radio', { name: 'All sessions' })).toBeChecked();
-    expect(screen.getByRole('status')).toHaveTextContent('Showing 3 sessions.');
+    expect(screen.getByText('Showing 3 sessions.').closest('[role="status"]')).toBeInTheDocument();
     expect(screen.getByText('Heat 1')).toBeInTheDocument();
     expect(screen.getByText('Heat 2')).toBeInTheDocument();
     expect(screen.getByText('Heat 3')).toBeInTheDocument();
@@ -73,7 +74,7 @@ describe('Championship Day', () => {
     expect(screen.getByRole('radio', { name: 'Live only' })).toBeChecked();
     expect(screen.getByText('Heat 1')).toBeInTheDocument();
     expect(screen.queryByText('Heat 2')).not.toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Showing 1 session.');
+    expect(screen.getByText('Showing 1 session.').closest('[role="status"]')).toBeInTheDocument();
   });
 
   it('shows an athlete when Results is chosen', async () => {

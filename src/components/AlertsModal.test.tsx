@@ -17,6 +17,7 @@ describe('AlertsModal', () => {
     const dialog = screen.getByRole('dialog', { name: 'Alert preferences' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(dialog).toHaveClass('bg_surface.elevated');
+    expect(dialog).toHaveClass('max-h_full', 'ov-y_auto');
     expect(dialog.parentElement).toHaveClass('bg_surface.scrim');
     expect(screen.getByRole('checkbox', { name: 'Heat changes' })).toHaveFocus();
 
