@@ -156,11 +156,18 @@ export function SiteHeader({ onManageAlerts }: SiteHeaderProps) {
               {copy.manageAlerts}
             </button>
           </Flex>
-          {hasCopiedLink && (
-            <p role="status" className={css({ color: 'text.primary', textStyle: 't_small' })}>
-              {copy.linkCopied}
-            </p>
-          )}
+          <p
+            role="status"
+            aria-hidden={!hasCopiedLink}
+            className={css({
+              color: 'text.primary',
+              minH: '1.25rem',
+              textStyle: 't_small',
+              visibility: hasCopiedLink ? 'visible' : 'hidden',
+            })}
+          >
+            {hasCopiedLink ? copy.linkCopied : ''}
+          </p>
         </Stack>
       </Flex>
     </header>

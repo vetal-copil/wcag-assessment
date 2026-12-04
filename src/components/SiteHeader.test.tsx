@@ -20,9 +20,9 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
   });
 
-  it('toggles save state, announces link copy, and opens alert preferences', () => {
+  it('toggles save state, announces link copy without replacing its reserved space, and opens alert preferences', () => {
     const onManageAlerts = vi.fn();
-    render(<SiteHeader onManageAlerts={onManageAlerts} />);
+    const { container } = render(<SiteHeader onManageAlerts={onManageAlerts} />);
 
     const saveButton = screen.getByRole('button', { name: 'Save event' });
     fireEvent.click(saveButton);
@@ -30,8 +30,14 @@ describe('SiteHeader', () => {
     fireEvent.click(saveButton);
     expect(saveButton).toHaveAttribute('aria-pressed', 'false');
 
+    const copyStatus = container.querySelector('[role="status"]');
+    expect(copyStatus).toBeInTheDocument();
+    expect(copyStatus).toHaveAttribute('aria-hidden', 'true');
+
     fireEvent.click(screen.getByRole('button', { name: 'Copy link' }));
-    expect(screen.getByRole('status')).toHaveTextContent('Link copied');
+    expect(screen.getByRole('status')).toBe(copyStatus);
+    expect(copyStatus).toHaveTextContent('Link copied');
+    expect(copyStatus).toHaveAttribute('aria-hidden', 'false');
 
     fireEvent.click(screen.getByRole('button', { name: 'Manage alerts' }));
     expect(onManageAlerts).toHaveBeenCalledTimes(1);
